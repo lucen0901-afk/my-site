@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>工具箱 · 马晋权 Lucen Ma</title>
+<meta name="description" content="从图片中取色、预览不同尺寸的封面、生成带 UTM 参数的推广链接。所有输入都在当前浏览器中处理。">
+<meta property="og:title" content="工具箱 · 马晋权 Lucen Ma">
+<meta property="og:description" content="从图片中取色、预览不同尺寸的封面、生成带 UTM 参数的推广链接。所有输入都在当前浏览器中处理。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lucenma.com/assets/coast.webp">
+<meta property="og:locale" content="zh_CN">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+
+<script>try{if(localStorage.getItem('lm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="journal.css?v=8f8928c70b">
+<script src="journal.js?v=2918f76def" defer></script>
+<script src="workbench.js?v=88ae1d9ad8" defer></script>
+</head>
+<body id="top" class="workbench">
+<a class="skip" href="#content">跳至正文</a>
+<header class="topBar">
+ <a class="brand" href="./" aria-label="马晋权，首页"><svg viewBox="0 0 62 38" width="49" height="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M2 32 20 7l7 10L38 2l22 30M16 32l11-15 6 8 6-8 11 15M31 32h10"/><circle cx="8" cy="8" r="3.3" fill="currentColor" stroke="none"/></svg><b>马晋权</b></a>
+ <nav aria-label="主导航"><a href="archive.html" aria-label="文章" class="roll"><span data-again="文章">文章</span></a><a href="gallery.html" aria-label="图集" class="roll"><span data-again="图集">图集</span></a><a href="tools.html" aria-label="工具" class="roll" aria-current="page"><span data-again="工具">工具</span></a><a href="about.html" aria-label="关于" class="roll"><span data-again="关于">关于</span></a></nav>
+ <div class="topTools"><button class="theme" aria-label="切换阅读配色" title="切换阅读配色"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1.8V4m0 16v2.2M1.8 12H4m16 0h2.2M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></svg></button></div>
+ <div class="readingLine" aria-hidden="true"></div>
+ </header>
+<main id="content"><div class="inner workshop">
+ <div class="pageHeading"><h1 class="sectionName">工具<i lang="en">Tools</i></h1><div class="toolTabs"><a href="#palette" data-tab="palette" aria-current=page><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 12a2 2 0 1 0 4 0A10 10 0 1 0 12 22c3.5 0 4-2.2 2.6-4.8S15 12 18 12ZM7 9h.15M11 6h.15M16 7h.15M6 14h.15"/></svg>图片取色</a><a href="#crop" data-tab="crop" ><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>封面取景</a><a href="#utm" data-tab="utm" ><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5l5-5m-6 1L5 14a3.5 3.5 0 0 0 5 5l3-3m2.5-2.5L19 10a3.5 3.5 0 0 0-5-5l-3 3"/></svg>推广链接</a></div></div>
+ <section class="imageBench" aria-label="图片工具">
+ <div class="imageSpace">
+ <div class="workSurface"><canvas class="sampler" tabindex="0" aria-label="点按取色，使用方向键移动取色点"></canvas>
+ <div aria-hidden="true" class="pointerMark"></div>
+ <div class="cropBox" hidden><img alt="当前取景效果" draggable="false"><div class="thirds" aria-hidden="true"></div></div>
+ </div>
+ <div class="photoSelect">
+ <label><span class="sr-only">选择站内图片</span><select id="imageChoice"><option value="coast">风从海上来</option><option value="red">给光留一面墙</option><option value="peak">山脊的另一边</option><option value="study">窗边的一页</option><option value="boat">等一班慢船</option><option value="freight">海上的标点</option></select></label>
+ <button class="localFile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></svg>选择本地图片</button>
+ <input type="file" id="pickFile" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+ </div><div class="fileStatus" role="status"></div></div>
+ <div class="toolDetails colorTool">
+ <h2>从画面里取色</h2><p>点一下照片，或者用方向键移动取色点。</p>
+ <div class="sampleValue"><span class="swatchNow"></span><div><button class="hexNow" title="复制 HEX 色值"><b>—</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 8.5h9a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19v-9a1.5 1.5 0 0 1 1.5-1.5zM4 15V4a1 1 0 0 1 1-1h10"/></svg></button>
+ <button class="rgbNow" title="复制 RGB 色值"></button></div></div>
+ <div class="swatchTitle">画面主色 <small>点色块复制</small></div><div class="colorBand"></div>
+ <button class="copyPalette inklink">复制 CSS 色板 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 8.5h9a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19v-9a1.5 1.5 0 0 1 1.5-1.5zM4 15V4a1 1 0 0 1 1-1h10"/></svg></button>
+ <a class="readTool" href="palette.html">延伸阅读　灯塔上，那一点红 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ </div>
+ <div class="toolDetails positionTool" hidden>
+ <h2>封面取景</h2><p>选一个画幅，拖动画面调整位置。网格只用于预览。</p>
+ <div class="ratioBar" role="group" aria-label="画幅比例"><button type="button" data-ratio="16/9" aria-pressed="false">16∶9</button><button type="button" data-ratio="4/3" aria-pressed="false">4∶3</button><button type="button" data-ratio="1/1" aria-pressed="false">1∶1</button><button type="button" data-ratio="4/5" aria-pressed="false">4∶5</button><button type="button" data-ratio="9/16" aria-pressed="true">9∶16</button></div>
+ <div class="rangeInputs"><label><span>横向</span><input type="range" id="posX" min="0" max="100" value="57"><output for="posX">57%</output></label><label><span>纵向</span><input type="range" id="posY" min="0" max="100" value="82"><output for="posY">82%</output></label></div>
+ <div class="cropCode"><code></code><button class="copyPos" aria-label="复制 CSS"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 8.5h9a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19v-9a1.5 1.5 0 0 1 1.5-1.5zM4 15V4a1 1 0 0 1 1-1h10"/></svg></button></div>
+ <div class="cropResult"><button class="download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>保存取景图</button><span class="mono"></span></div>
+ <a class="readTool" href="framing.html">延伸阅读　手机里，那个行人去哪了？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ </div></section>
+ <section class="linkBench" aria-label="链接生成工具" hidden>
+ <form class="utmForm" autocomplete="off"><div class="toolhead"><h2>推广链接</h2><button type="button" class="showExample">填入展会示例 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
+ <label class="wide">目标网址 <small>必填</small>
+ <input type="url" name="url" placeholder="https://example.com/" required maxlength="2048" autocomplete="off"></label><label class="">来源 <small>必填</small>
+ <input type="text" name="source" placeholder="spring_fair" required maxlength="180" autocomplete="off"></label><label class="">媒介 <small>必填</small>
+ <input type="text" name="medium" placeholder="qr" required maxlength="180" autocomplete="off"></label><label class="wide">活动名称 <small>必填</small>
+ <input type="text" name="campaign" placeholder="spring_show" required maxlength="180" autocomplete="off"></label><label class="">内容标识 <small>选填</small>
+ <input type="text" name="content" placeholder="counter"  maxlength="180" autocomplete="off"></label><label class="">关键词 <small>选填</small>
+ <input type="text" name="term" placeholder="catalog"  maxlength="180" autocomplete="off"></label><div class="formEnd wide"><span>原有的非 UTM 参数和锚点会保留。</span><button type="reset">清空</button></div></form>
+ <div class="linkTicket">
+ <div class="ticketPaper"><div class="smallHead"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5l5-5m-6 1L5 14a3.5 3.5 0 0 0 5 5l3-3m2.5-2.5L19 10a3.5 3.5 0 0 0-5-5l-3 3"/></svg><span class="mono">UTM</span></div>
+ <h2>链接预览</h2><output class="resultURL" aria-live="polite"></output>
+ <button class="copyUTM" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 8.5h9a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19v-9a1.5 1.5 0 0 1 1.5-1.5zM4 15V4a1 1 0 0 1 1-1h10"/></svg>复制链接</button></div>
+ <p>参数会显示在网址中，请勿填写姓名、邮箱等个人信息。生成链接不会安装统计工具。</p>
+ <a class="readTool" href="utm.html">延伸阅读　展会上的两张二维码，怎么分清来路？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ </div></section>
+ <p class="localOnly">图片和输入内容只在本机浏览器中处理。</p></div></main>
+<footer><a href="./" title="回到首页">© 2026　马晋权 <i lang="en">Lucen Ma</i></a>
+<div class="footLinks"><a href="archive.html">所有文章</a><a href="about.html">关于本站</a></div>
+<a href="#top">回到顶部 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m7 7-7-7-7 7"/></svg></a></footer>
+<div id="toast" role="status"></div>
+</body>
+</html>
