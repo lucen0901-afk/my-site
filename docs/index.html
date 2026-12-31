@@ -28,7 +28,7 @@ article.profile {
   animation: none;
   font: 17px/1.95 var(--sans);
 }
-.profile :is(h2,h3,h4,p,ul) {margin:0}
+.profile :is(h2,h3,p) {margin:0}
 .profile .portrait {
   margin: 0;
   position: relative;
@@ -63,21 +63,30 @@ article.profile {
 .profile h3:not(:first-child) {margin-top:2.6em}
 .profile section p {margin-top:1em}
 .profile strong {color:var(--accent)}
-.profile ul {list-style:none;padding:0}
-.profile li {padding:1.4em 0;border-bottom:1px solid var(--line)}
-.profile li strong {display:block;margin-bottom:.3em}
-.profile h4 {margin:2em 0 1em;font:400 15px/1.5 var(--sans)}
-.profile h4 a {
-  display:flex;justify-content:space-between;align-items:center;position:relative;
-  padding:clamp(22px,3vw,48px);min-height:160px;overflow:hidden;
-  background:radial-gradient(circle at var(--x,85%) var(--y,40%),#417c9b,transparent 52%),#09263d;
-  color:white;font:italic clamp(32px,3.6vw,60px)/1.2 Georgia,var(--song);letter-spacing:-.04em;
-  margin-bottom:1em;border-radius:12px;transition:transform .35s var(--ease),box-shadow .35s
+.profile .figures {
+  margin: 1.5em 0 0;
+  background: radial-gradient(ellipse at var(--x,90%) var(--y,0%),#204e68,transparent 75%),#091b2b;
+  color:#fffbf4;
+  border-radius:14px;
+  padding:0 clamp(20px,3vw,44px);
 }
-.profile h4:nth-of-type(2) a {background:radial-gradient(circle at var(--x,80%) var(--y,50%),#c15b35,transparent 55%),#41190e}
-.profile h4 a::after {content:"↗";font: 32px/1 var(--sans);transition:translate .3s}
-.profile h4 a:hover::after {translate:4px -4px}
-.profile h4 a:hover {box-shadow:0 18px 35px #09162d22}
+.figures div {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:4px 12px;
+  padding:1.4em 0;
+}
+.figures div + div {border-top:1px solid #ffffff38}
+.figures dd {margin:0}
+.figures dd:first-of-type {
+  grid-area:1/2/3/3;
+  color:#ffc49a;
+  font:500 clamp(27px,3vw,45px)/1.3 Georgia,var(--song);
+  white-space:nowrap;
+}
+.figures dd:last-child {color:#bfd2df;font-size:14px}
+#reading {scroll-margin-top:3em}
 .profile details {border-bottom:1px solid var(--line);padding:1.35em 0}
 .profile details:first-of-type {margin-top:3.4em;border-top:1px solid var(--line)}
 .profile summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;font:600 clamp(20px,1.8vw,28px)/1.5 var(--song)}
@@ -97,7 +106,8 @@ article.profile {
   .profile section {display:block}
   .profile aside {position:static;margin-bottom:2em}
   .profile aside img {aspect-ratio:2/1}
-  .profile h4 a {min-height:125px;font-size:clamp(25px,7vw,38px)}
+  .figures dt {font-size:14px}
+  .figures dd:first-of-type {font-size:clamp(20px,6vw,28px)}
 }
 @media(prefers-reduced-motion:no-preference) {
   .profile .arrive,.profile details[open] p {animation:lift .75s var(--ease) both}
@@ -136,7 +146,7 @@ article.profile {
     <h2 id="identity">马晋权 <span>Lucen Ma</span></h2>
     <div>
       <p class="roles">独立站运营者、Facebook 广告投手、摄影师</p>
-      <p>你好，我是马晋权，来自湖南邵阳，现在生活在长沙。我在空降兵部队服役过五年，在凤凰古城给两千多位客人拍过照。现在，我和伙伴一起做服装外贸，帮海外买家找到合适的中国工厂。</p>
+      <p>你好，我是马晋权，湖南邵阳人，现居长沙。我当过五年空降兵，在凤凰古城拍过人像。现在做独立站运营和 Facebook 广告投放。工作之余，我喜欢读哲学、经济学、心理学和生物学方面的书。</p>
       <nav aria-label="本页目录"><a href="#story">我是谁</a><a href="#work">我能做什么</a><a href="#list">山野随笔</a></nav>
     </div>
     </div>
@@ -144,44 +154,34 @@ article.profile {
   <section id="story">
     <aside><h2>我是谁</h2><img src="assets/coast.webp" loading="lazy" alt=""></aside>
     <div>
-      <h3>从空降兵到大学校园</h3>
-      <p>2018 年入伍，2023 年退役。五年里，我当过通信员、副班长，参加过多次驻训、军事演习和比武，也参与过部队宣传工作。</p>
-      <p>当通信员时，一条消息传给谁、什么时候传到、对方有没有收到，每一步都得清楚。现在和伙伴做项目，我还保留着这个习惯。比如客户想做一条裤子，我会把版型、面料、尺寸和交期一项项问清楚。能当场确认的就给答复，需要工厂核实的就记下来，跟到有结果。</p>
-      <p>退役后，我回到校园继续读书。目前就读于湖南财政经济学院网络与新媒体专业，本科在读，预计 2027 年毕业。我的绩点是 3.74，专业排名第 5，同专业共有 196 人。</p>
-      <h3>在校期间的几份收获</h3>
-      <ul>
-        <li><strong>学习与学生工作</strong>　获评三好学生、优秀班干部，获得校级奖学金、国家励志奖学金，曾获评湖南省优秀毕业生。</li>
-        <li><strong>影像与创意</strong>　获得湖南省大学生创业微短剧大赛创艺赛道金奖、中国好创意大赛二等奖。</li>
-        <li><strong>公众表达</strong>　获得校级青春演讲比赛二等奖。</li>
-      </ul>
-      <h3>生活里的我</h3>
-      <p>我做事有点爱追问。比如看到一篇文章被 AI 引用，我会点进去看它到底引用了哪句话，有没有提到原作者，读者能不能顺着链接找到我们。我喜欢顺着这些小问题，把事情的来龙去脉弄明白。</p>
-      <p>我也挺在意别人读到一句话时的感觉。给客户回消息，我喜欢把长段落改短，留下对方眼下最关心的两三件事。自己说得顺口，别人看完也知道下一步怎么办，我才觉得这句话写好了。</p>
-      <p>平时我喜欢读书、游泳、打羽毛球，偶尔也会玩游戏。我觉得《光·遇》里很有意思的一点，是光线可以把人引向下一段路。做网站的时候，我也喜欢想这个问题：一个人第一次来到这里，目光会先落在哪儿？他知道接下来该往哪儿走吗？</p>
+      <h3>当兵的五年</h3>
+      <p>2018 年，我入伍去了空降兵部队，2023 年退役。五年里，我当过通信员、副班长，参加过驻训、军事演习和比武，也做过部队宣传工作。</p>
+      <p>当通信员的时候，消息发出去了，还得确认对方收到了没有。直到现在，跟人一起做事，我也习惯把手头没办完的事记下来，有了结果再回个话。</p>
+      <h3 id="reading">最近在读</h3>
+      <p>最近我在读马可·奥勒留的《Meditations》（《沉思录》）。这本书里有不少他写给自己的提醒。我想从这些日常的自我叮嘱里，慢慢了解斯多葛主义。</p>
+      <p>这阵子我还在读《大衰退》和《亲密关系》。读经济学，我比较喜欢张五常、亚当·斯密和凯恩斯。</p>
+      <p>心理学和生物学，我也各有一本喜欢的书。一本是弗洛伊德的《梦的解析》，另一本是理查德·道金斯的《自私的基因》。</p>
     </div>
   </section>
   <section id="work">
     <aside><h2>我能做什么</h2><img src="assets/freight.webp" loading="lazy" alt=""></aside>
     <div>
-      <h3>我正在做的两个项目</h3>
-      <h4><a href="https://novitatradeltd.com/">NOVITA</a>男装外贸独立站运营</h4>
-      <p>我负责英文官网的内容运营和搜索引擎优化。网站面向海外服装品牌、批发商和进口商，介绍中国工厂能做哪些男装，如何打样、定制和生产。</p>
-      <p>拿一件定制 Polo 衫来说，采购商往往想先知道面料怎么选、品牌标志怎么做、多少件起订、多久能拿到样衣。我会把这些问题写进产品页，再看买家通过哪些搜索词找到网站，哪些页面带来了具体的采购咨询。</p>
-      <p>在我参与运营期间，网站在搜索结果中的日均展示次数从个位数增长到 <strong>5,000 多次</strong>。现在我还在研究，哪些页面更容易被 AI 搜索引用，以及读者看完答案后，能否找到提供这些信息的品牌。</p>
-      <h4><a href="https://kestrelwear.com/">Kestrel Wear 红隼</a>服装外贸创业项目</h4>
-      <p>2026 年 12 月，我和伙伴一起启动了红隼。我负责项目统筹、网站搭建、内容和搜索推广，也和伙伴一起找工厂、核实生产能力、跟进海外买家的需求。</p>
-      <p>有位英国客户想定制一条长裤，尤其在意面料穿起来的垂感。技术图能标清裤长和腰围，却很难让人判断布料摸起来怎么样、走动时会怎么垂下来。这时，我倾向于先让客户看布样，再决定是否打版。</p>
-      <p>这也是我做红隼想解决的一个具体问题。客户说的是“我希望穿起来是什么感觉”，工厂需要的是能照着做的面料、尺寸和工艺要求。我的工作就是把这两边的话说清楚。</p>
+      <h3>运营与投放</h3>
+      <dl class="figures">
+        <div><dt>网站流量</dt><dd>100 万+</dd><dd>用三个月，从 0 做起</dd></div>
+        <div><dt>营收</dt><dd>200 万元</dd><dd>从 0 做起</dd></div>
+        <div><dt>Facebook 广告</dt><dd>约 10 万元</dd><dd>每月投放金额</dd></div>
+      </dl>
       <details><summary>独立站建站与运营</summary>
       <p>我可以从零开始搭建一个面向海外客户的网站。前期梳理产品和目标客户，规划首页、产品分类、详情页和询盘入口。上线前，我会在电脑和手机上走一遍客户可能走的路径，从搜索产品、查看规格到提交表单，检查哪一步容易让人卡住。</p>
       <p>上线后，我用 Google Search Console 查看买家搜了什么、页面有没有被收录，用 GA4 了解访客进入网站后做了什么。如果某个页面有很多展示却很少有人点击，我会先查标题和搜索需求是否对应。如果有人进来却很少咨询，我就回头看产品信息是否足够、联系入口是否好找。</p>
       </details>
       <details><summary>Facebook 广告投放</summary>
-      <p>我是一名 Facebook 广告投手，在广告素材策划、文案撰写、广告搭建和投放优化方面有丰富的实操经验。</p>
+      <p>我自己策划素材、写文案、搭建广告，也跟进投放后的效果。</p>
       <p>同一款产品，我会尝试不同的切入点。比如一条广告开头直接展示使用效果，另一条先拍出用户平时遇到的麻烦。投放后，我会对照点击、咨询和获客成本，判断哪种表达吸引来了真正有需求的人，再决定下一轮该换素材、调整受众，还是改进广告点进去之后的页面。</p>
       </details>
       <details><summary>人像与商业摄影</summary>
-      <p>我曾在凤凰古城做商业摄影师，独立服务过 <strong>2,000 多位客户</strong>，也拍过婚礼，参与过校园新闻报道。从拍摄前沟通、现场引导，到选片和交付，我都亲自做过。</p>
+      <p>我曾在凤凰古城做商业摄影师，独立服务过 <strong>2,000 多位客户</strong>，也拍过婚礼。从拍摄前沟通、现场引导，到选片和交付，我都亲自做过。</p>
       <p>在古城拍人像，背景里有吊脚楼、江面和来往的游客。取景时，我会先看光从哪里来，换个角度避开杂乱的背景，再用构图和色彩把视线带回人物身上。遇到面对镜头容易紧张的人，我更喜欢让对方先走几步、看看江面，等表情放松下来再按快门。</p>
       </details>
       <details><summary>把复杂的事讲清楚</summary>
@@ -284,20 +284,15 @@ article.profile {
       reveal.unobserve(entry.target);
     }
   });
-  root.querySelectorAll('.bio, aside img, h3, h4, li, details').forEach(el => reveal.observe(el));
-  root.querySelectorAll('h4 a').forEach(link => {
-    link.addEventListener('pointermove', event => {
-      if (reduced.matches || event.pointerType !== 'mouse') return;
-      const box = link.getBoundingClientRect();
-      const x = (event.clientX - box.left)/box.width;
-      const y = (event.clientY - box.top)/box.height;
-      link.style.setProperty('--x', x*100 + '%');
-      link.style.setProperty('--y', y*100 + '%');
-      link.style.transform = 'perspective(850px) rotateX(' + (0.5-y)*10 + 'deg) rotateY(' + (x-0.5)*12 + 'deg)';
-    });
-    link.addEventListener('pointerleave', () => link.style.transform = '');
+  root.querySelectorAll('.bio, aside img, h3, .figures div, details').forEach(el => reveal.observe(el));
+  const figures = root.querySelector('.figures');
+  figures.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const box = figures.getBoundingClientRect();
+    figures.style.setProperty('--x', event.clientX - box.left + 'px');
+    figures.style.setProperty('--y', event.clientY - box.top + 'px');
   });
-  root.querySelectorAll('nav a, h4 a').forEach(link => {
+  root.querySelectorAll('nav a').forEach(link => {
     link.addEventListener('pointerdown', event => {
       if (reduced.matches) return;
       const pulse = document.createElement('i');
